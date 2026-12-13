@@ -24,7 +24,7 @@ body {
   text-align: center;
 }
 
-/* OPENING SCREEN */
+/* LUXURY OPENING SCREEN */
 
 #cover {
   min-height: 100vh;
@@ -63,7 +63,7 @@ body {
   margin-bottom: 35px;
 }
 
-/* ENVELOPE */
+/* LUXURY ENVELOPE */
 
 .envelope-area {
   perspective: 1000px;
@@ -175,7 +175,7 @@ body {
   letter-spacing: 1px;
 }
 
-/* INVITATION CARD */
+/* WEDDING INVITATION */
 
 #invitation {
   display: none;
@@ -287,11 +287,6 @@ body {
   font-style: italic;
 }
 
-.music-note {
-  font-size: 11px;
-  margin-top: 12px;
-}
-
 @media (max-width: 400px) {
   .envelope-flap {
     border-left-width: 125px;
@@ -311,7 +306,7 @@ body {
 
 <body>
 
-<!-- LUXURY ENVELOPE OPENING -->
+<!-- OPENING ENVELOPE -->
 
 <section id="cover">
   <div class="cover-content">
@@ -341,8 +336,7 @@ body {
   </div>
 </section>
 
-
-<!-- WEDDING INVITATION -->
+<!-- INVITATION CARD -->
 
 <section id="invitation">
 
@@ -390,7 +384,7 @@ body {
       <strong>Patil & Ajagekar Families</strong>
     </div>
 
-    <p class="music-note">
+    <p style="margin-top:20px; font-size:12px;">
       We look forward to celebrating with you!
     </p>
 
@@ -398,34 +392,34 @@ body {
 
 </section>
 
-
-<!-- BACKGROUND MUSIC -->
+<!-- BACKGROUND WEDDING MUSIC -->
 
 <audio id="weddingMusic" loop preload="auto">
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-
 <script>
+
 const openBtn = document.getElementById("openBtn");
 const cover = document.getElementById("cover");
 const invitation = document.getElementById("invitation");
 const envelope = document.getElementById("envelope");
 const music = document.getElementById("weddingMusic");
 
-openBtn.addEventListener("click", async function() {
+openBtn.addEventListener("click", function() {
 
-  // Start music after visitor clicks
+  // Start background music on visitor interaction
   music.play().catch(error => {
-    console.log("Music could not start:", error);
+    console.log("Music playback failed. Check music.mp3:", error);
   });
 
-  // Open envelope animation
+  // Animate envelope opening
   envelope.classList.add("open");
+
   openBtn.disabled = true;
   openBtn.innerHTML = "OPENING YOUR INVITATION...";
 
-  // Show wedding invitation
+  // Display invitation
   setTimeout(function() {
     cover.style.display = "none";
     invitation.style.display = "flex";
@@ -433,6 +427,7 @@ openBtn.addEventListener("click", async function() {
   }, 1100);
 
 });
+
 </script>
 
 </body>
