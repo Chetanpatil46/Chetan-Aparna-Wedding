@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aparna & Chetan | Wedding Invitation</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
 * {
   margin: 0;
@@ -14,146 +18,325 @@
 }
 
 body {
-  font-family: Georgia, serif;
-  background: #4b1018;
-  color: #fff1d2;
+  background: #390b13;
+  color: #f5e7c8;
+  font-family: 'Playfair Display', serif;
   text-align: center;
 }
 
-.screen {
+/* OPENING SCREEN */
+
+#cover {
   min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   padding: 25px;
+  overflow: hidden;
+  background: radial-gradient(circle, #76232c, #390b13 75%);
 }
 
-.card {
+.cover-content {
+  width: 100%;
+  max-width: 560px;
+}
+
+.small-heading {
+  color: #d9bb79;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.cover-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(45px, 9vw, 70px);
+  color: #e8cc8c;
+  margin-bottom: 12px;
+}
+
+.cover-subtitle {
+  color: #f5e7c8;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  perspective: 1000px;
+  margin: 35px auto;
+  width: min(320px, 85vw);
+  height: 205px;
+  position: relative;
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8b2634, #4b1018);
+  border: 2px solid #d6b56c;
+  box-shadow: 0 15px 40px #0008;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, transparent 49%, #671824 50%);
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(35deg, transparent 49%, #7b202d 50%);
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 158px solid transparent;
+  border-right: 158px solid transparent;
+  border-top: 115px solid #a63c46;
+  transform-origin: top center;
+  transition: transform 1s ease;
+  z-index: 5;
+}
+
+.seal {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle, #f5df9d, #b48738 70%, #76501d);
+  border-radius: 50%;
+  border: 3px double #f8e7b8;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #59131d;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 23px;
+  box-shadow: 0 4px 12px #0008;
+  transition: opacity .5s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+/* OPEN BUTTON */
+
+.open-button {
+  border: 1px solid #e5c77d;
+  background: linear-gradient(135deg, #d9b56d, #a77a31);
+  color: #451019;
+  padding: 16px 35px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+  margin-top: 20px;
+}
+
+.open-button:hover {
+  background: #f3dfad;
+  transform: translateY(-3px);
+}
+
+.open-button:disabled {
+  cursor: wait;
+  opacity: .8;
+}
+
+.hint {
+  font-size: 11px;
+  color: #d7bc85;
+  margin-top: 20px;
+  letter-spacing: 1px;
+}
+
+/* INVITATION CARD */
+
+#invitation {
+  display: none;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 18px;
+  background: #390b13;
+}
+
+.invitation-card {
   width: 100%;
   max-width: 650px;
-  padding: 45px 20px;
-  background: linear-gradient(145deg, #fff5df, #e9d1a5);
+  background: linear-gradient(145deg, #fff8e9, #ead8b4);
   color: #57131c;
-  border: 4px double #c99c45;
+  padding: 45px 22px;
+  border: 5px double #c49a4d;
   outline: 1px solid #d9b66f;
   outline-offset: 6px;
-  box-shadow: 0 15px 45px #0008;
+  box-shadow: 0 15px 50px #0009;
+  position: relative;
+}
+
+.invitation-card::before,
+.invitation-card::after {
+  content: "✦";
+  position: absolute;
+  color: #b58a3c;
+  font-size: 28px;
+}
+
+.invitation-card::before {
+  top: 12px;
+  left: 15px;
+}
+
+.invitation-card::after {
+  bottom: 12px;
+  right: 15px;
 }
 
 .ganesh {
   color: #a8792e;
-  font-size: 32px;
-  margin-bottom: 20px;
+  font-size: 24px;
+  margin-bottom: 22px;
 }
 
-.envelope {
-  font-size: 100px;
-  margin: 25px 0;
-  animation: float 2s infinite ease-in-out;
-  filter: drop-shadow(0 8px 6px #0004);
+.eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 18px 0;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-}
-
-h1 {
-  font-size: clamp(38px, 8vw, 65px);
+.names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 11vw, 82px);
   font-weight: normal;
-  margin: 15px 0;
+  color: #6b1925;
+  margin: 5px 0;
 }
 
-.gold {
-  color: #ae792b;
+.ampersand {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  color: #b48a3f;
 }
 
-.subtitle {
-  font-size: 17px;
-  line-height: 1.7;
+.message {
+  font-size: 16px;
+  line-height: 1.9;
   margin: 20px auto;
-}
-
-button, .map-button {
-  display: inline-block;
-  background: #4b1018;
-  color: #f7dfaa;
-  border: 1px solid #d9b66f;
-  padding: 15px 25px;
-  border-radius: 40px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-  margin: 10px 5px;
-}
-
-button:hover, .map-button:hover {
-  background: #791f2c;
-}
-
-#invitation {
-  display: none;
 }
 
 .date {
   display: inline-block;
-  background: #4b1018;
-  color: #ffe4ad;
-  padding: 13px 20px;
+  background: #57131c;
+  color: #f5dfaa;
+  padding: 18px 28px;
   margin: 25px 0;
-  border: 1px solid #d9b66f;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  border: 1px solid #c49a4d;
 }
 
 .venue {
+  font-family: 'Cinzel', serif;
   font-size: 25px;
-  margin: 10px;
+  color: #6b1925;
+  margin: 12px 0;
+}
+
+.map-button {
+  display: inline-block;
+  padding: 14px 22px;
+  margin: 18px 5px;
+  background: #57131c;
+  border: 1px solid #c49a4d;
+  color: #f5dfaa;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
 }
 
 .family {
-  margin-top: 30px;
+  margin-top: 28px;
+  line-height: 2;
   font-style: italic;
-  line-height: 1.8;
 }
 
 .music-note {
-  font-size: 12px;
-  margin-top: 15px;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+@media (max-width: 400px) {
+  .envelope-flap {
+    border-left-width: 125px;
+    border-right-width: 125px;
+  }
+
+  .envelope-area {
+    height: 180px;
+  }
+
+  .seal {
+    top: 72px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- OPENING SCREEN -->
+<!-- LUXURY ENVELOPE OPENING -->
 
-<section class="screen" id="cover">
-  <div class="card">
+<section id="cover">
+  <div class="cover-content">
 
-    <div class="ganesh">
-      ॥ श्री गणेशाय नमः ॥
+    <p class="small-heading">A ROYAL CELEBRATION OF LOVE</p>
+
+    <h1 class="cover-title">Aparna & Chetan</h1>
+
+    <p class="cover-subtitle">
+      Together with our families,<br>
+      we invite you to share our special day.
+    </p>
+
+    <div class="envelope-area">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="seal">A&C</div>
+      </div>
     </div>
 
-    <p>YOU ARE CORDIALLY INVITED</p>
-
-    <div class="envelope">💌</div>
-
-    <h1>
-      Aparna <span class="gold">&</span> Chetan
-    </h1>
-
-    <p class="subtitle">
-      Two hearts, one beautiful journey.<br>
-      Join us as we begin our forever.
-    </p>
-
-    <button id="openBtn">
-      💌 OPEN INVITATION
+    <button class="open-button" id="openBtn">
+      OPEN YOUR INVITATION
     </button>
 
-    <p class="music-note">
-      Tap to open your invitation with music.
-    </p>
+    <p class="hint">✦ WITH LOVE AND BLESSINGS ✦</p>
 
   </div>
 </section>
@@ -161,30 +344,28 @@ button:hover, .map-button:hover {
 
 <!-- WEDDING INVITATION -->
 
-<section class="screen" id="invitation">
+<section id="invitation">
 
-  <div class="card">
+  <div class="invitation-card">
 
-    <div class="ganesh">
-      ॥ श्री गणेशाय नमः ॥
-    </div>
+    <div class="ganesh">॥ श्री गणेशाय नमः ॥</div>
 
-    <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
+    <p class="eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</p>
 
-    <p class="subtitle">
+    <p class="message">
       Together with our families,<br>
-      we joyfully invite you to celebrate
+      we joyfully invite you to celebrate the wedding of
     </p>
 
-    <h1>Aparna</h1>
+    <h1 class="names">Aparna</h1>
 
-    <h1 class="gold">&</h1>
+    <div class="ampersand">&</div>
 
-    <h1>Chetan</h1>
+    <h1 class="names">Chetan</h1>
 
-    <p class="subtitle">
+    <p class="message">
       We request the pleasure of your presence<br>
-      on our special day.
+      as we begin our beautiful journey together.
     </p>
 
     <div class="date">
@@ -192,33 +373,26 @@ button:hover, .map-button:hover {
       28 DECEMBER 2026
     </div>
 
-    <p>WEDDING VENUE</p>
+    <p class="eyebrow">WEDDING VENUE</p>
 
-    <div class="venue">
-      SURYA HALL
-    </div>
+    <div class="venue">SURYA HALL</div>
 
     <p>GADHINGLAJ, MAHARASHTRA</p>
 
-    <br>
-
-    <a
-      class="map-button"
-      href="https://www.google.com/maps/search/?api=1&query=Surya+Hall+Gadhinglaj+Maharashtra"
-      target="_blank">
-      📍 VIEW GOOGLE MAPS LOCATION
+    <a class="map-button"
+       href="https://www.google.com/maps/search/?api=1&query=Surya+Hall+Gadhinglaj+Maharashtra"
+       target="_blank" rel="noopener">
+       📍 VIEW GOOGLE MAPS
     </a>
-
-    <br>
-
-    <button id="musicBtn">
-      Ⅱ PAUSE MUSIC
-    </button>
 
     <div class="family">
       With love and blessings,<br>
       <strong>Patil & Ajagekar Families</strong>
     </div>
+
+    <p class="music-note">
+      We look forward to celebrating with you!
+    </p>
 
   </div>
 
@@ -233,55 +407,32 @@ button:hover, .map-button:hover {
 
 
 <script>
-
 const openBtn = document.getElementById("openBtn");
 const cover = document.getElementById("cover");
 const invitation = document.getElementById("invitation");
+const envelope = document.getElementById("envelope");
 const music = document.getElementById("weddingMusic");
-const musicBtn = document.getElementById("musicBtn");
-
-
-// OPEN INVITATION AND START MUSIC
 
 openBtn.addEventListener("click", async function() {
 
-  cover.style.display = "none";
-  invitation.style.display = "flex";
+  // Start music after visitor clicks
+  music.play().catch(error => {
+    console.log("Music could not start:", error);
+  });
 
-  window.scrollTo(0, 0);
+  // Open envelope animation
+  envelope.classList.add("open");
+  openBtn.disabled = true;
+  openBtn.innerHTML = "OPENING YOUR INVITATION...";
 
-  try {
-    await music.play();
-    musicBtn.innerHTML = "Ⅱ PAUSE MUSIC";
-  } catch(error) {
-    musicBtn.innerHTML = "♫ PLAY MUSIC";
-  }
-
-});
-
-
-// MUSIC PLAY / PAUSE
-
-musicBtn.addEventListener("click", async function() {
-
-  if (music.paused) {
-
-    try {
-      await music.play();
-      musicBtn.innerHTML = "Ⅱ PAUSE MUSIC";
-    } catch(error) {
-      alert("Please upload music.mp3 to your GitHub repository.");
-    }
-
-  } else {
-
-    music.pause();
-    musicBtn.innerHTML = "♫ PLAY MUSIC";
-
-  }
+  // Show wedding invitation
+  setTimeout(function() {
+    cover.style.display = "none";
+    invitation.style.display = "flex";
+    window.scrollTo(0, 0);
+  }, 1100);
 
 });
-
 </script>
 
 </body>
